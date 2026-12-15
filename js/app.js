@@ -50,6 +50,9 @@
     searchInput: document.getElementById('searchInput'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
     totalCountBadge: document.getElementById('totalCountBadge'),
+    helpOpenBtn: document.getElementById('helpOpenBtn'),
+    helpModal: document.getElementById('helpModal'),
+    closeHelpModalBtn: document.getElementById('closeHelpModalBtn'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
     themeIcon: document.getElementById('themeIcon'),
     guidesView: document.getElementById('guidesView'),
@@ -329,6 +332,20 @@
     state.activeGuideId = null;
   }
 
+  function openHelpModal() {
+    if (!el.helpModal) return;
+    el.helpModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeHelpModal() {
+    if (!el.helpModal) return;
+    el.helpModal.classList.add('hidden');
+    if (el.guideModal.classList.contains('hidden')) {
+      document.body.style.overflow = '';
+    }
+  }
+
   // Formula Builder View
   function renderFormulaSidebar() {
     const groups = {};
@@ -451,6 +468,19 @@
       const current = document.documentElement.getAttribute('data-theme');
       applyTheme(current === 'dark' ? 'light' : 'dark');
     });
+
+    // Help modal
+    if (el.helpOpenBtn) {
+      el.helpOpenBtn.addEventListener('click', openHelpModal);
+    }
+    if (el.closeHelpModalBtn) {
+      el.closeHelpModalBtn.addEventListener('click', closeHelpModal);
+    }
+    if (el.helpModal) {
+      el.helpModal.addEventListener('click', function (e) {
+        if (e.target === el.helpModal) closeHelpModal();
+      });
+    }
 
     // Search input
     el.searchInput.addEventListener('input', function () {
@@ -611,8 +641,12 @@
 
     // Global keyboard shortcuts
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !el.guideModal.classList.contains('hidden')) {
-        closeGuideModal();
+      if (e.key === 'Escape') {
+        if (el.helpModal && !el.helpModal.classList.contains('hidden')) {
+          closeHelpModal();
+        } else if (!el.guideModal.classList.contains('hidden')) {
+          closeGuideModal();
+        }
       } else if (e.key === '/' && document.activeElement !== el.searchInput &&
                  document.activeElement.tagName !== 'INPUT' &&
                  document.activeElement.tagName !== 'TEXTAREA') {

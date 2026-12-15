@@ -169,6 +169,77 @@ body {
   transform: translateY(-1px);
 }
 
+.help-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.help-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.help-dialog {
+  max-width: 720px;
+}
+
+.help-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+
+.help-card h3 {
+  margin: 0 0 8px;
+  font-size: 14.8px;
+}
+
+.help-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.6px;
+  color: var(--text-muted);
+}
+
+.help-card li + li {
+  margin-top: 5px;
+}
+
+.help-card p {
+  margin: 0;
+  font-size: 13.6px;
+  color: var(--text-muted);
+}
+
+.help-tip-card {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+}
+
+.help-tip-card h3,
+.help-tip-card p {
+  color: var(--amber-text);
+}
+
 /* Main */
 .main-content {
   padding-top: 22px;

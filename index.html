@@ -22,6 +22,9 @@
       </div>
       <div class="topbar-actions">
         <span id="totalCountBadge" class="count-pill">56 hướng dẫn</span>
+        <button id="helpOpenBtn" class="help-btn" type="button" title="Hướng dẫn sử dụng công cụ">
+          ❓ Hướng dẫn
+        </button>
         <button id="themeToggleBtn" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
           <span id="themeIcon">🌙</span>
         </button>
@@ -290,6 +293,58 @@
         <div id="modalRelatedBox" class="related-box hidden">
           <h4>Vấn đề liên quan</h4>
           <div id="modalRelatedList" class="related-pills"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help / User Guide Modal -->
+  <div id="helpModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-dialog help-dialog">
+      <div class="modal-header">
+        <div class="modal-badges">
+          <span class="app-badge word">Hướng dẫn nhanh</span>
+          <span class="version-badge">Office Helper &amp; Chuẩn hóa Word</span>
+        </div>
+        <button type="button" id="closeHelpModalBtn" class="modal-close" aria-label="Đóng hướng dẫn sử dụng">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="helpModalTitle" class="modal-title">Cách sử dụng Office Helper hiệu quả nhất</h2>
+        <p class="modal-symptoms">Công cụ chạy 100% trên trình duyệt — miễn phí, không cần cài đặt và không tải file tài liệu của bạn lên máy chủ bên ngoài.</p>
+
+        <div class="help-cards">
+          <div class="help-card">
+            <h3>1. 🔍 Tra cứu hướng dẫn Word · Excel · PowerPoint</h3>
+            <ul>
+              <li>Gõ trực tiếp vấn đề bạn đang gặp vào ô tìm kiếm (có dấu hoặc không dấu đều hiểu, ví dụ: <em>danh so trang tu trang 3</em>, <em>#N/A</em>, <em>nhung font</em>).</li>
+              <li>Nhấn phím <kbd class="kbd-badge">/</kbd> bất cứ lúc nào để đưa con trỏ về ô tìm kiếm nhanh.</li>
+              <li>Mở bài hướng dẫn và <strong>tick vào từng bước</strong> để theo dõi tiến độ thao tác.</li>
+            </ul>
+          </div>
+
+          <div class="help-card">
+            <h3>2. ⚡ Tạo công thức &amp; giải mã lỗi Excel</h3>
+            <ul>
+              <li>Chọn tab <strong>⚡ Công thức &amp; Lỗi Excel</strong> → chọn hàm cần dùng ở cột trái (<code>VLOOKUP</code>, <code>XLOOKUP</code>, <code>SUMIFS</code>, <code>IF</code>...).</li>
+              <li>Nhập địa chỉ ô theo bảng tính của bạn, chọn dấu phân cách <code>,</code> hoặc <code>;</code> khớp với máy tính, tích <strong>Tự bọc IFERROR</strong> nếu muốn ẩn lỗi <code>#N/A</code> / <code>#DIV/0!</code>.</li>
+              <li>Bấm <strong>Sao chép công thức</strong> rồi dán thẳng vào ô Excel.</li>
+            </ul>
+          </div>
+
+          <div class="help-card">
+            <h3>3. 🛠️ Tự động Kiểm tra &amp; Chuẩn hóa file Word (.docx)</h3>
+            <ul>
+              <li>Chọn tab <strong>🛠️ Chuẩn hóa Word (.docx)</strong> (lần đầu mở tab sẽ đợi ~5–10 giây để trình duyệt nạp bộ xử lý Python <em>Pyodide</em>; các lần sau sẽ nhanh hơn).</li>
+              <li>Kéo thả file <code>.docx</code> vào khung → chọn tiêu chuẩn (<em>Nghị định 30/2020/NĐ-CP</em> hoặc <em>Luận văn Bộ GD&amp;ĐT</em>) → bấm <strong>Kiểm tra lỗi</strong> hoặc <strong>Chuẩn hóa &amp; Tải file</strong>.</li>
+              <li><strong>Quan trọng:</strong> Khi mở file <code>*_chuan_hoa.docx</code> trong Microsoft Word, nếu Word hỏi <em>Update fields</em> hãy chọn <strong>Yes</strong> (hoặc nhấn <kbd class="kbd-badge">Ctrl + A</kbd> rồi <kbd class="kbd-badge">F9</kbd>) để tự điền số trang và Mục lục.</li>
+            </ul>
+          </div>
+
+          <div class="help-card help-tip-card">
+            <h3>4. 💡 Mẹo chia đôi màn hình vừa xem vừa làm</h3>
+            <p>Trên Windows, nhấn <kbd class="kbd-badge">Win + ←</kbd> để đặt cửa sổ trình duyệt này sang nửa trái màn hình, và đặt Word / Excel / PowerPoint sang nửa phải — giao diện tự động co gọn để bạn vừa đọc từng bước vừa bấm theo cực nhanh!</p>
+          </div>
         </div>
       </div>
     </div>
