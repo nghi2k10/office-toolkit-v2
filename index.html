@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Helper — Trợ lý thao tác Word, Excel &amp; PowerPoint</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icons" aria-hidden="true">
+          <span class="mini-badge word">W</span>
+          <span class="mini-badge excel">X</span>
+          <span class="mini-badge ppt">P</span>
+        </div>
+        <div>
+          <h1 class="brand-title">Office Helper</h1>
+          <p class="brand-subtitle">Trợ lý thao tác Word · Excel · PowerPoint (Offline)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="totalCountBadge" class="count-pill">56 hướng dẫn</span>
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Search -->
+    <section class="search-hero" aria-label="Tìm kiếm vấn đề">
+      <label for="searchInput" class="search-label">Bạn đang gặp vấn đề gì với Word, Excel hoặc PowerPoint?</label>
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Ví dụ: đánh số trang từ trang 3, lỗi #N/A vlookup, in Excel tràn trang, nhúng font..."
+        />
+        <button id="clearSearchBtn" class="clear-btn hidden" type="button" title="Xóa tìm kiếm" aria-label="Xóa tìm kiếm">✕</button>
+        <kbd class="search-kbd" title="Nhấn phím / để tìm nhanh">/</kbd>
+      </div>
+
+      <div class="quick-chips" aria-label="Gợi ý vấn đề phổ biến">
+        <span class="chips-label">Hay gặp:</span>
+        <button type="button" class="chip" data-query="đánh số trang từ trang 3">Đánh số trang từ trang 3</button>
+        <button type="button" class="chip" data-query="#N/A">Lỗi #N/A VLOOKUP</button>
+        <button type="button" class="chip" data-query="xóa trang trắng">Xóa trang trắng Word</button>
+        <button type="button" class="chip" data-query="in Excel tràn trang">In Excel tràn trang</button>
+        <button type="button" class="chip" data-query="cố định dòng tiêu đề">Cố định dòng tiêu đề</button>
+        <button type="button" class="chip" data-query="nhúng font">Nhúng font PowerPoint</button>
+        <button type="button" class="chip" data-query="mất số 0">SĐT / CCCD mất số 0</button>
+      </div>
+    </section>
+
+    <!-- App Navigation Tabs -->
+    <nav class="app-tabs" role="tablist" aria-label="Chọn phần mềm">
+      <button type="button" class="tab-btn active" data-tab="all" role="tab" aria-selected="true">
+        Tất cả <span class="tab-count" id="count-all">0</span>
+      </button>
+      <button type="button" class="tab-btn tab-word" data-tab="word" role="tab" aria-selected="false">
+        <span class="dot word"></span> Word <span class="tab-count" id="count-word">0</span>
+      </button>
+      <button type="button" class="tab-btn tab-excel" data-tab="excel" role="tab" aria-selected="false">
+        <span class="dot excel"></span> Excel <span class="tab-count" id="count-excel">0</span>
+      </button>
+      <button type="button" class="tab-btn tab-ppt" data-tab="powerpoint" role="tab" aria-selected="false">
+        <span class="dot ppt"></span> PowerPoint <span class="tab-count" id="count-powerpoint">0</span>
+      </button>
+      <button type="button" class="tab-btn tab-formula" data-tab="formulas" role="tab" aria-selected="false">
+        ⚡ Công thức &amp; Lỗi Excel
+      </button>
+      <button type="button" class="tab-btn tab-word-tool" data-tab="word-formatter" role="tab" aria-selected="false">
+        🛠️ Chuẩn hóa Word (.docx)
+      </button>
+    </nav>
+
+    <!-- Guides Section -->
+    <section id="guidesView">
+      <div class="toolbar">
+        <div id="categoryFilters" class="category-pills" aria-label="Lọc theo danh mục"></div>
+        <div id="resultMeta" class="result-meta"></div>
+      </div>
+
+      <div id="guideGrid" class="guide-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🤔</div>
+        <h3>Chưa tìm thấy hướng dẫn khớp với "<span id="emptyQueryText"></span>"</h3>
+        <p>Thử gõ ngắn gọn hơn bằng từ khóa chính (ví dụ: <em>mục lục</em>, <em>lỗi font</em>, <em>vlookup</em>, <em>in ngang</em>, <em>slide master</em>) hoặc chọn tab phần mềm tương ứng.</p>
+        <button id="resetFilterBtn" type="button" class="btn-primary">Xem tất cả hướng dẫn</button>
+      </div>
+    </section>
+
+    <!-- Excel Formula Builder & Error Decoder Section -->
+    <section id="formulasView" class="hidden">
+      <div class="formula-layout">
+        <aside class="formula-sidebar">
+          <h2 class="section-heading">Chọn hàm Excel</h2>
+          <div id="formulaList" class="formula-list"></div>
+        </aside>
+
+        <div class="formula-workspace">
+          <div class="formula-header">
+            <div>
+              <div class="formula-title-row">
+                <h2 id="selectedFormulaName">VLOOKUP</h2>
+                <span id="selectedFormulaVersion" class="version-badge">Mọi phiên bản Excel</span>
+              </div>
+              <p id="selectedFormulaSummary" class="formula-summary"></p>
+            </div>
+          </div>
+
+          <div class="formula-options-bar">
+            <div class="option-group">
+              <span class="option-label">Dấu ngăn cách tham số:</span>
+              <div class="segmented" role="group" aria-label="Dấu ngăn cách công thức">
+                <button type="button" class="seg-btn active" data-sep=",">Dấu phẩy ( , )</button>
+                <button type="button" class="seg-btn" data-sep=";">Dấu chấm phẩy ( ; )</button>
+              </div>
+            </div>
+
+            <label class="checkbox-inline">
+              <input type="checkbox" id="wrapIfErrorCheck" />
+              <span>Tự bọc <code>IFERROR</code> chống lỗi</span>
+            </label>
+
+            <div id="fallbackWrap" class="fallback-wrap hidden">
+              <label for="fallbackInput">Khi lỗi hiện:</label>
+              <input type="text" id="fallbackInput" value='""' placeholder='"" hoặc 0' />
+            </div>
+          </div>
+
+          <div id="formulaParamsForm" class="params-grid"></div>
+
+          <div class="formula-output-card">
+            <div class="output-label-row">
+              <span>Công thức kết quả (sẵn sàng dán vào ô Excel)</span>
+              <button type="button" id="copyFormulaBtn" class="btn-copy-primary">📋 Sao chép công thức</button>
+            </div>
+            <pre id="formulaOutput" class="formula-code"></pre>
+            <p class="formula-hint-note">
+              💡 Nếu dán vào Excel bị báo lỗi cú pháp, hãy chuyển <strong>Dấu ngăn cách</strong> ở trên giữa dấu phẩy (<code>,</code>) và dấu chấm phẩy (<code>;</code>) cho khớp cài đặt máy tính của bạn.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Excel Error Quick Decoder -->
+      <div class="errors-section">
+        <div class="errors-header">
+          <h2 class="section-heading">Bảng giải mã nhanh các mã lỗi Excel (#...)</h2>
+          <p class="section-sub">Nhấp vào "Xem hướng dẫn sửa" để mở quy trình xử lý từng bước.</p>
+        </div>
+        <div id="excelErrorGrid" class="error-grid"></div>
+      </div>
+    </section>
+
+    <!-- Word Auto-Formatter Section (Pyodide in-browser) -->
+    <section id="wordFormatterView" class="hidden">
+      <div class="wf-card">
+        <div class="wf-header">
+          <div>
+            <h2 class="wf-title">🛠️ Tự động Kiểm tra &amp; Chuẩn hóa File Word (.docx)</h2>
+            <p class="wf-subtitle">Chuẩn Nghị định 30/2020/NĐ-CP &amp; Luận văn: Khổ A4, căn lề đóng gáy, Times New Roman 13pt, tách 3 Section đánh số trang, Heading/Mục lục tự động, tối ưu ảnh &amp; bảng biểu.</p>
+          </div>
+          <span class="privacy-badge">🔒 Xử lý 100% trên trình duyệt · File không gửi lên server</span>
+        </div>
+
+        <div id="wfStatusBanner" class="wf-status-banner loading">
+          <div id="wfStatusText">Đang chuẩn bị môi trường Python (Pyodide)...</div>
+          <div id="wfProgressWrap" class="wf-progress-wrap">
+            <div id="wfProgressFill" class="wf-progress-fill" style="width: 10%;"></div>
+          </div>
+        </div>
+
+        <div id="wfDropzone" class="wf-dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file Word .docx">
+          <input type="file" id="wfFileInput" accept=".docx" class="hidden" />
+          <div class="wf-drop-icon">📄</div>
+          <div class="wf-drop-title">Nhấn để chọn file Word (.docx) hoặc kéo thả vào đây</div>
+          <div class="wf-drop-hint">An toàn: File gốc trên máy bạn không bị ghi đè, công cụ sẽ tạo file mới <code>*_chuan_hoa.docx</code></div>
+          <div id="wfSelectedFileInfo" class="wf-selected-file hidden"></div>
+        </div>
+
+        <div class="wf-preset-row">
+          <label for="wfPresetSelect"><strong>Bộ tiêu chuẩn định dạng:</strong></label>
+          <select id="wfPresetSelect">
+            <option value="nd30_giaoduc">Chuẩn Nghị định 30/2020/NĐ-CP &amp; Ngành Giáo dục (Lề 2/2/3/1.5cm, Số trang Header)</option>
+            <option value="luan_van_bgddt">Chuẩn Luận văn / Đề án Bộ GD&amp;ĐT (Lề 2.5/2.5/3.5/2cm, Số trang Footer)</option>
+          </select>
+        </div>
+
+        <details class="wf-advanced" open>
+          <summary>Tùy chỉnh thông số chi tiết (Lề, Font, Section, Bảng biểu)</summary>
+          <div class="wf-grid-numbers">
+            <label>Lề Trên (cm)<input type="number" id="wfMarginTop" step="0.1" value="2.0" /></label>
+            <label>Lề Dưới (cm)<input type="number" id="wfMarginBottom" step="0.1" value="2.0" /></label>
+            <label>Lề Trái / Gáy (cm)<input type="number" id="wfMarginLeft" step="0.1" value="3.0" /></label>
+            <label>Lề Phải (cm)<input type="number" id="wfMarginRight" step="0.1" value="1.5" /></label>
+            <label>Cỡ chữ nội dung (pt)<input type="number" id="wfFontSize" step="0.5" value="13" /></label>
+            <label>Giãn dòng<input type="number" id="wfLineSpacing" step="0.05" value="1.3" /></label>
+            <label>Thụt đầu dòng (cm)<input type="number" id="wfFirstIndent" step="0.05" value="1.0" /></label>
+            <label>Vị trí số trang
+              <select id="wfPageLocation">
+                <option value="header">Lề trên (Header - NĐ 30)</option>
+                <option value="footer">Lề dưới (Footer - Luận văn)</option>
+              </select>
+            </label>
+            <label>Số La Mã (Phần mở đầu)
+              <select id="wfRomanFormat">
+                <option value="lowerRoman">Thường (i, ii, iii...)</option>
+                <option value="upperRoman">Hoa (I, II, III...)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wf-checkboxes">
+            <label><input type="checkbox" id="wfOptJustify" checked /> Căn đều hai bên (Justify)</label>
+            <label><input type="checkbox" id="wfOptEmpty" checked /> Xóa dòng Enter trống thừa</label>
+            <label><input type="checkbox" id="wfOptImages" checked /> Căn giữa &amp; chống tràn lề ảnh</label>
+            <label><input type="checkbox" id="wfOptHeadings" checked /> Tự nhận diện Heading 1/2/3</label>
+            <label><input type="checkbox" id="wfOptToc" checked /> Chèn Mục lục tự động (TOC)</label>
+            <label><input type="checkbox" id="wfOptSections" checked /> Tách 3 Section &amp; đánh số trang</label>
+            <label><input type="checkbox" id="wfOptTables" checked /> Tối ưu độ rộng &amp; cỡ chữ bảng</label>
+            <label><input type="checkbox" id="wfOptTableRepeat" checked /> Lặp tiêu đề bảng khi sang trang</label>
+            <label><input type="checkbox" id="wfOptPreserveCover" checked /> Giữ nguyên bố cục trang bìa</label>
+          </div>
+        </details>
+
+        <div class="wf-actions">
+          <button type="button" id="wfInspectBtn" class="btn-secondary" disabled>🔍 Kiểm tra lỗi định dạng</button>
+          <button type="button" id="wfFormatBtn" class="btn-primary wf-run-btn" disabled>⚡ Chuẩn hóa &amp; Tải file (.docx)</button>
+        </div>
+
+        <div id="wfResultBox" class="wf-result-box hidden">
+          <div class="wf-result-header">
+            <h3 id="wfResultTitle">Kết quả</h3>
+            <div id="wfDownloadArea" class="hidden">
+              <button type="button" id="wfDownloadBtn" class="btn-copy-primary">⬇️ Tải lại file kết quả</button>
+            </div>
+          </div>
+          <pre id="wfResultText" class="wf-result-pre"></pre>
+          <p class="wf-word-tip">💡 <strong>Lưu ý khi mở file kết quả trong Microsoft Word:</strong> Khi Word hỏi cập nhật trường (<em>Update fields</em>), chọn <strong>Yes</strong> (hoặc nhấn <kbd>Ctrl</kbd> + <kbd>A</kbd> rồi <kbd>F9</kbd>) để Word tự điền số trang và Mục lục tự động.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Step-by-Step Guide Modal -->
+  <div id="guideModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-badges" id="modalBadges"></div>
+        <button type="button" id="closeModalBtn" class="modal-close" aria-label="Đóng hướng dẫn">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalSymptoms" class="modal-symptoms"></p>
+
+        <div id="modalAutoFixBox" class="autofix-box hidden">
+          <div>
+            <strong>⚡ Công cụ có thể tự động xử lý vấn đề này trên file Word của bạn!</strong>
+            <div class="autofix-sub">Chạy trực tiếp trên trình duyệt, không cần làm thủ công từng bước.</div>
+          </div>
+          <button type="button" id="modalAutoFixBtn" class="btn-primary">Mở Chuẩn hóa Word →</button>
+        </div>
+
+        <div id="modalCauseBox" class="cause-box">
+          <strong>Nguyên nhân / Bản chất:</strong>
+          <span id="modalCauseText"></span>
+        </div>
+
+        <div class="steps-header">
+          <h3>Các bước thao tác xử lý</h3>
+          <span id="stepProgressText" class="step-progress">0 / 0 bước</span>
+        </div>
+
+        <ol id="modalStepsList" class="steps-list"></ol>
+
+        <div id="modalTipsBox" class="tips-box hidden">
+          <h4>💡 Mẹo &amp; Lưu ý quan trọng</h4>
+          <ul id="modalTipsList"></ul>
+        </div>
+
+        <div id="modalRelatedBox" class="related-box hidden">
+          <h4>Vấn đề liên quan</h4>
+          <div id="modalRelatedList" class="related-pills"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Data & Logic Scripts (file:// safe, no CORS issues) -->
+  <script src="data/word-guides.js"></script>
+  <script src="data/excel-guides.js"></script>
+  <script src="data/powerpoint-guides.js"></script>
+  <script src="data/excel-formulas.js"></script>
+  <script src="js/search-engine.js"></script>
+  <script src="js/formula-builder.js"></script>
+  <script src="js/word-formatter-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
